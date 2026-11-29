@@ -49,10 +49,10 @@ const About = () => {
             I am a Computer Science undergraduate at <strong>Cornell University</strong> (Expected May 2028), driven by a deep curiosity for how learning algorithms generalize beyond controlled settings.
           </p>
           <p>
-            My research spans multiple domains within AI. At the Artificial Intelligence Materials Institute, I work on multi-objective Bayesian optimization — co-first-authoring a NeurIPS 2026 (AI4Mat) workshop paper and extending MORBO with shape-adaptive trust regions. With Professor Qian Yang, I focus on how users express intent when interacting with large language models, building NLP pipelines to quantify prompt specificity and track evolving constraints over time.
+            My research spans multiple domains within AI. At the Artificial Intelligence Materials Institute, I work on multi-objective Bayesian optimization — co-first-authoring an <a href="https://arxiv.org/abs/2611.13565" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">AI4Mat @ NeurIPS 2026 workshop paper</a> on composite modeling in multi-objective BO and extending MORBO with shape-adaptive trust regions. With Professor Qian Yang, I focus on how users express intent when interacting with large language models, building NLP pipelines to quantify prompt specificity and track evolving constraints over time.
           </p>
           <p>
-            Alongside research, I've built projects like <strong>Scentient</strong>, an ML pipeline predicting odor descriptors from molecular SMILES strings. Dealing with high-dimensional representations and observing generalization gaps in practice has fueled my interest in the intersection of optimization, inductive bias, and theoretical machine learning.
+            Alongside research, I've built projects like <strong>Scentient</strong>, an ML pipeline and live Streamlit app that predicts odor descriptors from molecular SMILES strings and recommends fragrances from a 24,000+ item catalog, and a real-time collaborative text editor in OCaml. Dealing with high-dimensional representations and observing generalization gaps in practice has fueled my interest in the intersection of optimization, inductive bias, and theoretical machine learning.
           </p>
           <p>
             Long-term, I hope to bridge theoretical insights with experimentally grounded analysis to build more robust and transparent intelligent systems.
@@ -63,7 +63,7 @@ const About = () => {
              <h3 className="text-xl font-bold text-gray-200 mb-4">Education</h3>
              <div className="mb-2">
                <div className="flex justify-between items-baseline mb-1">
-                 <span className="text-white font-medium">Cornell University</span>
+                 <span className="text-white font-medium">Cornell University <span className="text-gray-400 font-normal">· Ithaca, NY</span></span>
                  <span className="text-sm font-mono text-primary">May 2028</span>
                </div>
                <div className="text-sm">BA in Computer Science • GPA: 3.93</div>
@@ -77,9 +77,9 @@ const About = () => {
           <div className="mt-6 pt-6 border-t border-white/10 text-sm">
              <h3 className="text-xl font-bold text-gray-200 mb-3">Awards</h3>
              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-               <li className="flex items-center"><span className="text-primary mr-2">▹</span>Best Across 5 Subjects (AS Level, 3rd in Pakistan, 2023)</li>
-               <li className="flex items-center"><span className="text-primary mr-2">▹</span>SEAMO Gold Medalist (Top in Country, 2023)</li>
-               <li className="flex items-center"><span className="text-primary mr-2">▹</span>Top 20 NSTC Math (2023)</li>
+               <li className="flex items-center"><span className="text-primary mr-2">▹</span>AS Level Distinction Award: Best Across 5 Subjects (3rd in Pakistan, 2023)</li>
+               <li className="flex items-center"><span className="text-primary mr-2">▹</span>SEAMO Gold Medalist (Top in Pakistan, 2023)</li>
+               <li className="flex items-center"><span className="text-primary mr-2">▹</span>Top 20, NSTC Math for Pakistan IMO Selection (2023)</li>
                <li className="flex items-center"><span className="text-primary mr-2">▹</span>National Science Gold Medalist (2017, 2018)</li>
              </ul>
           </div>

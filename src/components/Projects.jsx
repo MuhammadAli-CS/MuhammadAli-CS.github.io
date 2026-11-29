@@ -106,9 +106,24 @@ const TiltCard = ({ project, delay }) => {
       <h3 className="text-2xl font-bold text-gray-200 group-hover:text-primary transition-colors duration-300 mb-3 relative z-10" style={{ transform: "translateZ(40px)" }}>
         {project.title}
       </h3>
+      {project.date && (
+        <p className="text-xs font-mono text-gray-500 mb-4 relative z-10" style={{ transform: "translateZ(30px)" }}>
+          {project.date}
+        </p>
+      )}
       
       <div className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow relative z-10" style={{ transform: "translateZ(20px)" }}>
         <p>{project.description}</p>
+        {project.details && (
+          <ul className="mt-4 space-y-2">
+            {project.details.map((d, i) => (
+              <li key={i} className="flex">
+                <span className="text-secondary mr-2 mt-0.5">▹</span>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <ul className="flex flex-wrap gap-x-4 gap-y-2 mt-auto text-xs font-mono text-secondary/80 relative z-10" style={{ transform: "translateZ(30px)" }}>
@@ -126,21 +141,34 @@ const Projects = () => {
       title: 'High-Dimensional Bayesian Optimization',
       description:
         'Research extending MORBO with shape-adaptive trust regions — PCA-rotated, CMA-ES-adapted ellipsoids replacing isotropic hypercubes — improving hypervolume by ~15% on high-dimensional multi-objective benchmarks. Backed a co-first-author AI4Mat @ NeurIPS 2026 workshop paper, with 1,000+ optimization runs on a multi-GPU SLURM cluster.',
-      tags: ['Bayesian Optimization', 'PyTorch', 'BoTorch', 'GPyTorch', 'SLURM'],
+      date: 'Jun 2026 – Present · AI Materials Institute',
+      tags: ['Bayesian Optimization', 'PyTorch', 'BoTorch', 'GPyTorch', 'CMA-ES', 'SLURM'],
       github: 'https://github.com/MuhammadAli-CS/MOBO-HighDim',
     },
     {
       title: 'Real-Time OCaml Text Editor',
       description:
-        'A fully collaborative real-time text editor built from scratch using asynchronous TCP networking with Lwt. Handled concurrent multi-client editing through custom Operational Transformation logic to preserve cursor consistency, enforced by strict .mli interfaces.',
+        'A fully collaborative real-time text editor built from scratch, supporting simultaneous multi-client editing over asynchronous TCP networking with Lwt and a Bogue GUI.',
+      details: [
+        'Custom Operational Transformation logic keeps cursors consistent during concurrent inserts and deletes.',
+        'Modular client-server architecture with strict .mli interfaces and enforced representation invariants.',
+        'Synchronization test suite with >80% backend coverage using OUnit2 and bisect_ppx.',
+      ],
+      date: 'Oct 2025 – Dec 2025',
       tags: ['OCaml', 'Lwt', 'TCP Networking', 'Operational Transformation', 'Bogue'],
       github: 'https://github.com/MuhammadAli-CS/OcamlDocs',
     },
     {
       title: 'SCENTIENT',
       description:
-        'An AI-powered fragrance analysis machine learning pipeline predicting odor descriptors from molecular SMILES strings. Implemented rigorous feature selection to reduce 1800+ Mordred descriptors, and trained Random Forest classifiers to map structures to categories like floral or woody.',
-      tags: ['Machine Learning', 'Scikit-Learn', 'RDKit', 'Python', 'Random Forest'],
+        'AI-powered fragrance analysis: ML pipelines that predict odor descriptors (e.g. floral, woody) from molecular SMILES strings, plus a recommendation engine over 24,000+ real fragrances.',
+      details: [
+        'Featurized molecules with RDKit and Mordred, then reduced 1,800+ descriptors via correlation pruning and mutual-information feature selection before training Random Forest classifiers.',
+        'Built personalized recommendations and fragrance "dupe" matching with TF-IDF, Sentence-BERT embeddings, contextual scent matching, and semantic retrieval.',
+        'Designed and deployed a Streamlit web app for real-time recommendation and semantic search.',
+      ],
+      date: 'Jun 2025 – Present',
+      tags: ['Python', 'Scikit-Learn', 'RDKit', 'Mordred', 'Sentence-BERT', 'TF-IDF', 'Streamlit'],
       github: 'https://github.com/MuhammadAli-CS/Scentient',
       live: 'https://scentient.streamlit.app/',
     },
@@ -168,7 +196,7 @@ const Projects = () => {
            className="flex items-center w-full"
         >
           <motion.h2 variants={headerReveal} className="text-3xl font-bold text-white mr-6 flex items-center">
-            <span className="text-primary text-2xl mr-2">02.</span> Projects
+            <span className="text-primary text-2xl mr-2">03.</span> Projects
           </motion.h2>
           <motion.div 
             initial={{ scaleX: 0 }} 

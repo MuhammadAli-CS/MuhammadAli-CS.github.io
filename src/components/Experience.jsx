@@ -6,10 +6,11 @@ const Experience = () => {
     {
       title: 'ML Research Intern',
       company: 'Artificial Intelligence Materials Institute',
+      location: 'Ithaca, NY',
       date: 'Jun 2026 – Present',
       badge: 'Research',
       description: [
-        'Co-first author on an AI4Mat @ NeurIPS 2026 workshop paper on multi-objective composite Bayesian optimization.',
+        'Co-first author on an AI4Mat @ NeurIPS 2026 workshop paper on multi-objective composite Bayesian optimization (arXiv:2611.13565).',
         'Designed a three-arm experiment to disentangle outer-function knowledge from intermediate observations, developing a latent-variable GP surrogate using elliptical slice sampling and custom Metropolis moves.',
         'Extended MORBO with shape-adaptive trust regions (PCA-rotated, CMA-ES-adapted ellipsoids), improving hypervolume by ~15% over the published method in high-dimensional optimization.',
         'Validated MCMC estimates against exact posteriors from enumerated preimage assignments to under 0.01 maximum error.',
@@ -17,8 +18,9 @@ const Experience = () => {
       ]
     },
     {
-      title: 'Problem Design Engineer',
+      title: 'Problem Design Engineer (Part-Time)',
       company: 'Idlexperts',
+      location: 'Remote',
       date: 'Aug 2026 – Present',
       badge: 'Industry',
       description: [
@@ -28,7 +30,8 @@ const Experience = () => {
     },
     {
       title: 'Research Assistant',
-      company: 'Human-AI Interaction Design Lab – Prof. Qian Yang',
+      company: 'Human-AI Interaction Design Lab (Prof. Qian Yang), Cornell University',
+      location: 'Ithaca, NY',
       date: 'Nov 2025 – May 2026',
       badge: 'Research',
       description: [
@@ -41,6 +44,7 @@ const Experience = () => {
     {
       title: 'CS 3110 Teaching Assistant',
       company: 'Cornell University',
+      location: 'Ithaca, NY',
       date: 'Jan 2026 – May 2026',
       badge: 'Teaching',
       description: [
@@ -51,6 +55,7 @@ const Experience = () => {
     {
       title: 'Engineering Career Center Peer Advisor',
       company: 'Cornell University',
+      location: 'Ithaca, NY',
       date: 'Aug 2025 – May 2026',
       description: [
         'Advise engineering students on resumes, interviews, and internship strategies.',
@@ -60,6 +65,7 @@ const Experience = () => {
     {
       title: 'CS 1110 Teaching Assistant',
       company: 'Cornell University',
+      location: 'Ithaca, NY',
       date: 'Aug 2025 – Present',
       badge: 'Teaching',
       description: [
@@ -69,6 +75,7 @@ const Experience = () => {
     {
       title: 'Software Quality Assurance Intern',
       company: 'OneScreen Solutions',
+      location: 'Islamabad, Pakistan',
       date: 'Jul 2023 – Aug 2023',
       badge: 'Industry',
       description: [
@@ -93,7 +100,7 @@ const Experience = () => {
            className="flex items-center w-full"
         >
           <motion.h2 variants={headerReveal} className="text-3xl font-bold text-white mr-6 flex items-center">
-            <span className="text-primary text-2xl mr-2">03.</span> Experience
+            <span className="text-primary text-2xl mr-2">04.</span> Experience
           </motion.h2>
           <motion.div 
             initial={{ scaleX: 0 }} 
@@ -130,6 +137,7 @@ const Experience = () => {
                   )}
                 </div>
                 <span className="text-accent text-lg mt-1">@ {exp.company}</span>
+                {exp.location && <span className="text-sm text-gray-500 mt-1">{exp.location}</span>}
               </div>
               <span className="text-sm text-gray-400 font-mono mt-2 md:mt-0 whitespace-nowrap md:ml-4">{exp.date}</span>
             </div>

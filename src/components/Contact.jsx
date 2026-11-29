@@ -11,11 +11,11 @@ const Contact = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-primary font-mono mb-4 text-sm tracking-wider">05. What's Next?</p>
+        <p className="text-primary font-mono mb-4 text-sm tracking-wider">06. What's Next?</p>
         <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
         <p className="text-gray-400 text-lg mb-12">
-          I'm currently seeking research opportunities, internships, and engaging conversations
-          around AI and theoretical computer science. My inbox is always open.
+          I'm currently looking for software engineering and machine learning engineering internships,
+          as well as research roles in ML and optimization. My inbox is always open.
           Whether you have a question or just want to say hi, I'll try my best to get back to you!
         </p>
 
