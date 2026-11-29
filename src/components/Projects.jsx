@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { FiGithub } from 'react-icons/fi';
+import { FiGithub, FiExternalLink } from 'react-icons/fi';
 import { uiAudio } from '../utils/audio';
 
 const TiltCard = ({ project, delay }) => {
@@ -78,10 +78,23 @@ const TiltCard = ({ project, delay }) => {
           {'</>'}
         </div>
         <div className="flex space-x-4">
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Live demo"
+              onMouseEnter={() => uiAudio.playPop()}
+              className="text-gray-400 hover:text-white hover:-translate-y-1 transition-all duration-300"
+            >
+              <FiExternalLink size={22} />
+            </a>
+          )}
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub repository"
             onMouseEnter={() => uiAudio.playPop()}
             className="text-gray-400 hover:text-white hover:-translate-y-1 transition-all duration-300"
           >
@@ -112,8 +125,8 @@ const Projects = () => {
     {
       title: 'High-Dimensional Bayesian Optimization',
       description:
-        'Research extending MORBO with shape-adaptive trust regions — PCA-rotated, CMA-ES-adapted ellipsoids replacing isotropic hypercubes — improving hypervolume by 64–72% on high-dimensional multi-objective benchmarks. Built five algorithmic extensions and ran 100+ distributed experiments on a multi-GPU SLURM cluster.',
-      tags: ['Bayesian Optimization', 'PyTorch', 'BoTorch', 'CMA-ES', 'SLURM'],
+        'Research extending MORBO with shape-adaptive trust regions — PCA-rotated, CMA-ES-adapted ellipsoids replacing isotropic hypercubes — improving hypervolume by ~15% on high-dimensional multi-objective benchmarks. Backed a co-first-author AI4Mat @ NeurIPS 2026 workshop paper, with 1,000+ optimization runs on a multi-GPU SLURM cluster.',
+      tags: ['Bayesian Optimization', 'PyTorch', 'BoTorch', 'GPyTorch', 'SLURM'],
       github: 'https://github.com/MuhammadAli-CS/MOBO-HighDim',
     },
     {
@@ -129,6 +142,7 @@ const Projects = () => {
         'An AI-powered fragrance analysis machine learning pipeline predicting odor descriptors from molecular SMILES strings. Implemented rigorous feature selection to reduce 1800+ Mordred descriptors, and trained Random Forest classifiers to map structures to categories like floral or woody.',
       tags: ['Machine Learning', 'Scikit-Learn', 'RDKit', 'Python', 'Random Forest'],
       github: 'https://github.com/MuhammadAli-CS/Scentient',
+      live: 'https://scentient.streamlit.app/',
     },
     {
       title: 'Loan Approval Prediction',

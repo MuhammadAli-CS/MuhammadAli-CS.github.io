@@ -49,7 +49,7 @@ const About = () => {
             I am a Computer Science undergraduate at <strong>Cornell University</strong> (Expected May 2028), driven by a deep curiosity for how learning algorithms generalize beyond controlled settings.
           </p>
           <p>
-            My research spans multiple domains within AI. In the AI-MI SURP Program under Prof. Peter Frazier, I work on high-dimensional Bayesian optimization — extending MORBO with shape-adaptive trust regions that improved hypervolume by 64–72% over the published method. With Professor Qian Yang, I focus on how users express intent when interacting with large language models, building NLP pipelines to quantify prompt specificity and track evolving constraints over time.
+            My research spans multiple domains within AI. At the Artificial Intelligence Materials Institute, I work on multi-objective Bayesian optimization — co-first-authoring a NeurIPS 2026 (AI4Mat) workshop paper and extending MORBO with shape-adaptive trust regions. With Professor Qian Yang, I focus on how users express intent when interacting with large language models, building NLP pipelines to quantify prompt specificity and track evolving constraints over time.
           </p>
           <p>
             Alongside research, I've built projects like <strong>Scentient</strong>, an ML pipeline predicting odor descriptors from molecular SMILES strings. Dealing with high-dimensional representations and observing generalization gaps in practice has fueled my interest in the intersection of optimization, inductive bias, and theoretical machine learning.
@@ -69,7 +69,7 @@ const About = () => {
                <div className="text-sm">BA in Computer Science • GPA: 3.93</div>
              </div>
              <p className="text-sm mt-3 leading-relaxed">
-               <span className="text-gray-300 font-medium">Relevant Coursework:</span> Data Structures and OOP, Discrete Mathematics, Functional Programming, Machine Learning, Computer Systems, Linear Algebra, Multivariable Calculus, Econometrics & Statistics, Honors Mechanics & Relativity
+               <span className="text-gray-300 font-medium">Relevant Coursework:</span> Data Structures and OOP, Algorithms, Discrete Mathematics, Functional Programming, Machine Learning, Large-Scale Machine Learning Systems, Database Systems, Computer Systems, Linear Algebra, Multivariable Calculus, Econometrics & Statistics, Honors Mechanics & Relativity
              </p>
           </div>
 

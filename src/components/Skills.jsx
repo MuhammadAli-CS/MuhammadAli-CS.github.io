@@ -9,7 +9,7 @@ const Skills = () => {
     },
     {
       title: 'Libraries & Frameworks',
-      skills: ['PyTorch', 'Scikit-learn', 'TensorFlow', 'RDKit', 'FastAPI', 'React', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'spaCy', 'Streamlit', 'Chart.js']
+      skills: ['PyTorch', 'BoTorch', 'GPyTorch', 'Scikit-learn', 'TensorFlow', 'RDKit', 'FastAPI', 'React', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'spaCy', 'Streamlit', 'Chart.js']
     },
     {
       title: 'Tools',

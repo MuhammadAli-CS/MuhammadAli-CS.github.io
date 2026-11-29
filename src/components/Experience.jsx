@@ -4,15 +4,26 @@ import { motion } from 'framer-motion';
 const Experience = () => {
   const experiences = [
     {
-      title: 'Research Assistant',
-      company: 'AI-MI SURP Program – Prof. Peter Frazier',
-      date: 'Jun 2026 – Aug 2026',
+      title: 'ML Research Intern',
+      company: 'Artificial Intelligence Materials Institute',
+      date: 'Jun 2026 – Present',
       badge: 'Research',
       description: [
-        'Extended MORBO with shape-adaptive trust regions (PCA-rotated, CMA-ES-adapted ellipsoids vs. isotropic hypercubes), improving hypervolume by 64–72% over the published method in high-dimensional optimization.',
-        'Diagnosed a curse-of-dimensionality failure in a lengthscale-rescaling baseline and designed SparseDTLZ2, a synthetic benchmark isolating when trust-region shape adaptation is effective.',
-        'Built and evaluated five algorithmic extensions including CMA-ES covariance adaptation, spherically projected linear kernels, dimension-scaled priors, and bandit-based trust-region geometry selection.',
-        'Ported an archived PyTorch/BoTorch research codebase to current releases and executed 100+ distributed experiments on a multi-GPU SLURM cluster.',
+        'Co-first author on an AI4Mat @ NeurIPS 2026 workshop paper on multi-objective composite Bayesian optimization.',
+        'Designed a three-arm experiment to disentangle outer-function knowledge from intermediate observations, developing a latent-variable GP surrogate using elliptical slice sampling and custom Metropolis moves.',
+        'Extended MORBO with shape-adaptive trust regions (PCA-rotated, CMA-ES-adapted ellipsoids), improving hypervolume by ~15% over the published method in high-dimensional optimization.',
+        'Validated MCMC estimates against exact posteriors from enumerated preimage assignments to under 0.01 maximum error.',
+        'Ported archived PyTorch/BoTorch codebases and ran 1,000+ optimization runs on a multi-GPU SLURM cluster.',
+      ]
+    },
+    {
+      title: 'Problem Design Engineer',
+      company: 'Idlexperts',
+      date: 'Aug 2026 – Present',
+      badge: 'Industry',
+      description: [
+        'Design and evaluate coding problems testing algorithms, data structures, and software engineering fundamentals.',
+        'Assess problem quality, clarity, and solvability across multiple programming languages and technical domains.',
       ]
     },
     {
@@ -49,10 +60,10 @@ const Experience = () => {
     {
       title: 'CS 1110 Teaching Assistant',
       company: 'Cornell University',
-      date: 'Aug 2025 – Dec 2025',
+      date: 'Aug 2025 – Present',
       badge: 'Teaching',
       description: [
-        'Taught introductory Python to 40 students through office hours, debugging support, lab staffing, and grading.',
+        'Taught introductory Python to 80 students across two semesters through office hours, debugging support, lab staffing, and grading.',
       ]
     },
     {
