@@ -12,11 +12,6 @@ const publications = [
     date: 'Nov 2026',
     summary:
       'Scientific design often balances competing objectives that are expensive to evaluate. In many settings, tunable inputs map to observable intermediate responses that are combined through known functions into the final objectives. We study when learning from those intermediate responses (composite modeling) helps multi-objective Bayesian optimization. We first establish single-objective conditions under which intermediate observations add no predictive information beyond objective values, then run controlled experiments with four MOBO methods across eight synthetic and application-inspired scientific-design benchmarks. Both lines of evidence show composite modeling helps most when the outer function is non-bijective and non-affine.',
-    contributions: [
-      'Designed a three-arm experiment to disentangle outer-function knowledge from intermediate observations.',
-      'Developed a latent-variable GP surrogate using elliptical slice sampling and custom Metropolis moves, validated against exact posteriors from enumerated preimage assignments (under 0.01 maximum error).',
-      'Ported archived PyTorch/BoTorch codebases and ran 1,000+ optimization runs on a multi-GPU SLURM cluster.',
-    ],
     tags: ['Bayesian Optimization', 'Gaussian Processes', 'MCMC', 'BoTorch', 'PyTorch'],
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2611.13565', icon: FiExternalLink },
@@ -90,17 +85,8 @@ const Publications = () => {
               ))}
             </p>
 
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-4">{pub.summary}</p>
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-6">{pub.summary}</p>
 
-            <h4 className="text-gray-200 font-medium mb-2">My contributions</h4>
-            <ul className="text-gray-400 text-sm md:text-base space-y-2 mb-6">
-              {pub.contributions.map((c, i) => (
-                <li key={i} className="flex">
-                  <span className="text-secondary mr-2 mt-1 px-1">▹</span>
-                  <span>{c}</span>
-                </li>
-              ))}
-            </ul>
 
             <div className="flex flex-wrap items-center justify-between gap-4">
               <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-secondary/80">
