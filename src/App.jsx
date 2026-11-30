@@ -32,9 +32,9 @@ function App() {
         <main className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24">
           <Hero />
           <About />
+          <Experience />
           <Publications />
           <Projects />
-          <Experience />
           <Skills />
           <Contact />
         </main>
