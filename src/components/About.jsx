@@ -66,7 +66,7 @@ const About = () => {
                  <span className="text-white font-medium">Cornell University <span className="text-gray-400 font-normal">· Ithaca, NY</span></span>
                  <span className="text-sm font-mono text-primary">May 2028</span>
                </div>
-               <div className="text-sm">BA in Computer Science • GPA: 3.93</div>
+               <div className="text-sm">BA in Computer Science • GPA: 3.7</div>
              </div>
              <p className="text-sm mt-3 leading-relaxed">
                <span className="text-gray-300 font-medium">Relevant Coursework:</span> Data Structures and OOP, Algorithms, Discrete Mathematics, Functional Programming, Machine Learning, Large-Scale Machine Learning Systems, Database Systems, Computer Systems, Linear Algebra, Multivariable Calculus, Econometrics & Statistics, Honors Mechanics & Relativity
