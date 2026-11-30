@@ -101,7 +101,7 @@ const Experience = () => {
            className="flex items-center w-full"
         >
           <motion.h2 variants={headerReveal} className="text-3xl font-bold text-white mr-6 flex items-center">
-            <span className="text-primary text-2xl mr-2">04.</span> Experience
+            <span className="text-primary text-2xl mr-2">02.</span> Experience
           </motion.h2>
           <motion.div 
             initial={{ scaleX: 0 }} 

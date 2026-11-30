@@ -196,7 +196,7 @@ const Projects = () => {
            className="flex items-center w-full"
         >
           <motion.h2 variants={headerReveal} className="text-3xl font-bold text-white mr-6 flex items-center">
-            <span className="text-primary text-2xl mr-2">03.</span> Projects
+            <span className="text-primary text-2xl mr-2">04.</span> Projects
           </motion.h2>
           <motion.div 
             initial={{ scaleX: 0 }} 
