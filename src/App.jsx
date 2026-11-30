@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Publications from './components/Publications';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
@@ -31,6 +32,7 @@ function App() {
         <main className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24">
           <Hero />
           <About />
+          <Publications />
           <Projects />
           <Experience />
           <Skills />
