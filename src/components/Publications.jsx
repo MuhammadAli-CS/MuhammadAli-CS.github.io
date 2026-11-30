@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiExternalLink, FiFileText } from 'react-icons/fi';
-import { uiAudio } from '../utils/audio';
 
 const publications = [
   {
@@ -101,7 +100,6 @@ const Publications = () => {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onMouseEnter={() => uiAudio.playPop()}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-primary/50 text-primary hover:bg-primary/10 transition-colors text-sm"
                   >
                     <Icon size={16} /> {label}

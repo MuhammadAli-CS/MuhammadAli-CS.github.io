@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0a0a0f',
-        primary: '#4f46e5', // Indigo-600
-        secondary: '#0ea5e9', // Sky-500
-        accent: '#8b5cf6', // Violet-500
+        background: '#0d0f12',
+        primary: '#5eb3e6', // single calm blue accent
+        secondary: '#5eb3e6',
+        accent: '#9fb3c8', // muted slate
         darkBase: '#12121a',
-        darkCard: '#1a1a24'
+        darkCard: '#15181d'
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
