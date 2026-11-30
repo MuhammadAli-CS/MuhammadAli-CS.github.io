@@ -8,9 +8,10 @@ const Experience = () => {
       company: 'Artificial Intelligence Materials Institute',
       location: 'Ithaca, NY',
       date: 'Jun 2026 – Present',
+      link: { label: 'Read the paper (arXiv)', href: 'https://arxiv.org/abs/2611.13565' },
       badge: 'Research',
       description: [
-        'Co-first author on an AI4Mat @ NeurIPS 2026 workshop paper on multi-objective composite Bayesian optimization (arXiv:2611.13565).',
+        'Co-first author on an AI4Mat @ NeurIPS 2026 workshop paper on multi-objective composite Bayesian optimization.',
         'Designed a three-arm experiment to disentangle outer-function knowledge from intermediate observations, developing a latent-variable GP surrogate using elliptical slice sampling and custom Metropolis moves.',
         'Extended MORBO with shape-adaptive trust regions (PCA-rotated, CMA-ES-adapted ellipsoids), improving hypervolume by ~15% over the published method in high-dimensional optimization.',
         'Validated MCMC estimates against exact posteriors from enumerated preimage assignments to under 0.01 maximum error.',
@@ -150,6 +151,16 @@ const Experience = () => {
                 </li>
               ))}
             </ul>
+            {exp.link && (
+              <a
+                href={exp.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-4 px-4 py-2 rounded-md border border-primary/50 text-primary hover:bg-primary/10 transition-colors text-sm"
+              >
+                {exp.link.label} ↗
+              </a>
+            )}
           </motion.div>
         ))}
       </div>
