@@ -1,45 +1,9 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FiGithub, FiExternalLink } from 'react-icons/fi';
-import { uiAudio } from '../utils/audio';
 
 const TiltCard = ({ project, delay }) => {
   const ref = useRef(null);
-  
-  // Mouse Position relative to card
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  // Smooth out the motion
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
-
-  // Map mouse coordinates to rotation
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
-
-  // Calculate Glare intensity/position
-  const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["0%", "100%"]);
-  const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["0%", "100%"]);
-
-  const handleMouseMove = (e) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    
-    // Normalize coordinates from -0.5 to 0.5
-    const mouseX = (e.clientX - rect.left) / width - 0.5;
-    const mouseY = (e.clientY - rect.top) / height - 0.5;
-    
-    x.set(mouseX);
-    y.set(mouseY);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
 
   return (
     <motion.div
@@ -48,30 +12,9 @@ const TiltCard = ({ project, delay }) => {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ delay, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onMouseEnter={() => uiAudio.playPop()}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
       className="bg-darkCard rounded-xl p-8 border border-white/10 hover:border-primary/50 transition-colors group flex flex-col h-full shadow-lg relative overflow-hidden"
     >
-      {/* Glare Layer */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none z-0 mix-blend-overlay opacity-0 group-hover:opacity-40 transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, transparent 60%)`,
-          left: `calc(-50% + ${glareX.get()})`,
-          top: `calc(-50% + ${glareY.get()})`,
-          width: '200%',
-          height: '200%'
-        }}
-      />
       
-      {/* Magnetic Glow effect on hover */}
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
       
       <div className="flex justify-between items-center mb-6 relative z-10" style={{ transform: "translateZ(30px)" }}>
         <div className="text-4xl text-primary font-bold opacity-30 group-hover:opacity-100 transition-opacity duration-500">
@@ -84,7 +27,6 @@ const TiltCard = ({ project, delay }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Live demo"
-              onMouseEnter={() => uiAudio.playPop()}
               className="text-gray-400 hover:text-white hover:-translate-y-1 transition-all duration-300"
             >
               <FiExternalLink size={22} />
@@ -95,7 +37,6 @@ const TiltCard = ({ project, delay }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub repository"
-            onMouseEnter={() => uiAudio.playPop()}
             className="text-gray-400 hover:text-white hover:-translate-y-1 transition-all duration-300"
           >
             <FiGithub size={22} />

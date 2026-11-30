@@ -47,13 +47,13 @@ const MouseTrailer = () => {
         className="hidden md:block fixed top-0 left-0 w-10 h-10 rounded-full pointer-events-none z-[9999]"
         animate={{
           scale: isClicking ? 0.6 : isHovering ? 1.8 : 1,
-          borderColor: isHovering ? 'rgba(139,92,246,0.8)' : 'rgba(99,102,241,0.5)',
-          backgroundColor: isHovering ? 'rgba(139,92,246,0.08)' : 'transparent',
+          borderColor: isHovering ? 'rgba(94,179,230,0.6)' : 'rgba(94,179,230,0.35)',
+          backgroundColor: isHovering ? 'rgba(94,179,230,0.06)' : 'transparent',
         }}
         transition={{ duration: 0.2 }}
         style={{
           x: springX, y: springY,
-          border: '1.5px solid rgba(99,102,241,0.5)',
+          border: '1px solid rgba(94,179,230,0.35)',
           mixBlendMode: 'normal',
         }}
       />
@@ -64,7 +64,7 @@ const MouseTrailer = () => {
         style={{ x: dotSpringX, y: dotSpringY }}
         animate={{
           scale: isClicking ? 2.5 : isHovering ? 0 : 1,
-          backgroundColor: isHovering ? 'rgba(139,92,246,1)' : 'rgba(255,255,255,0.9)',
+          backgroundColor: isHovering ? 'rgba(94,179,230,1)' : 'rgba(255,255,255,0.9)',
         }}
         transition={{ duration: 0.15 }}
       />
