@@ -1,0 +1,3 @@
+url,answers,resume
+# One job per row. answers = file in answers/ (optional). resume = mle or swe. Lines starting with # are skipped.
+# https://job-boards.greenhouse.io/acme/jobs/1234567,answers/acme-ml-intern.md,mle
