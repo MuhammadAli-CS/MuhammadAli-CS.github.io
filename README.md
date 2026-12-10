@@ -18,7 +18,7 @@ The first run opens a separate Edge window with its own profile, kept in `%LOCAL
 ## Daily use
 
 - One job: `python autofill.py <job URL> --answers answers\acme-ml-intern.md --resume mle`
-- A batch: add rows to `jobs.csv` (url, answers file, mle or swe), then double-click `run.bat`.
+- A batch: add rows to `jobs.csv` (url, answers file, mle or swe), then double-click `run.bat`. The next 4 jobs load in other tabs while one is being filled (`--parallel N` to change).
 - Just see the questions: `python autofill.py <job URL> --dump`, then send `runs\<job>.md` to Claude to write answers.
 
 ## Submitting

@@ -96,11 +96,15 @@ COLLECT_JS = r"""
     if (['hidden', 'submit', 'button', 'image', 'reset', 'search'].includes(type)) continue;
     if (type === 'file') {
       // file inputs are usually hidden behind a button: judge by container
-      const lab = labelOf(el) || containerLabel(el);
+      const box = el.closest('[class*="upload" i], [class*="file" i], [class*="field" i], fieldset, li') || el.parentElement;
+      const boxLabel = box ? [...box.querySelectorAll('label, legend, [class*="label" i], [id*="label" i]')].map(T).filter(t => t && !/^(attach|upload|browse|choose file|drop|or|enter manually)/i.test(t)).join(' ') : '';
+      const lab = [el.id, el.name, el.getAttribute('aria-label'), boxLabel, containerLabel(el)].filter(Boolean).join(' | ').slice(0, 300);
       out.push({ id: tag(el), kind: 'file', label: lab, required: isReq(el, lab), filled: el.files && el.files.length > 0 });
       continue;
     }
     if (!visible(el)) continue;
+    // helper inputs that dropdown widgets hide for form validation
+    if (el.getAttribute('aria-hidden') === 'true' || (el.tabIndex === -1 && getComputedStyle(el).opacity === '0')) continue;
     if (type === 'radio' || type === 'checkbox') {
       const key = el.name ? 'n:' + el.name : 'f:' + tag(el.closest('fieldset') || el.parentElement.parentElement);
       (groups[key] = groups[key] || []).push(el);
@@ -383,20 +387,28 @@ class Filler:
 
     # files first, since Lever/Ashby parse the resume and overwrite fields
     def attach_files(self):
-        for fr, f in self.collect():
-            if f["kind"] != "file":
-                continue
+        files = [(fr, f) for fr, f in self.collect() if f["kind"] == "file"]
+        self.resume_needed = any(re.search(r"resume|\bcv\b|curriculum", f["label"], re.I) for _, f in files) or bool(files)
+        self.resume_done = False
+        first_unknown = True
+        for fr, f in files:
             lab = f["label"].lower()
             if "autofill" in lab or "import" in lab:
                 self.note(f, "skipped", "", "resume-autofill box")
                 continue
             path = None
-            if re.search(r"resume|cv\b|curriculum", lab) or (not lab and not f.get("filled")):
+            ident = " ".join(lab.split(" | ")[:2])  # input id + name are the most reliable hint
+            is_resume = bool(re.search(r"resume|\bcv\b|curriculum", lab)) and not re.search(r"cover|letter|transcript", ident)
+            if not is_resume and first_unknown and not re.search(r"cover|letter|transcript|portfolio|writing|sample|other|additional", lab):
+                is_resume = True  # unlabeled first upload box is the resume on Greenhouse/Lever/Ashby
+            first_unknown = False
+            if is_resume:
                 path = self.brain.resume
             elif re.search(r"transcript", lab):
                 path = self.brain.p.get("transcript") or None
             if f.get("filled"):
                 self.note(f, "already set")
+                self.resume_done |= is_resume
                 continue
             if not path:
                 self.note(f, "NEEDS YOU" if f["required"] else "left blank", "", "no file for this")
@@ -407,8 +419,14 @@ class Filler:
             try:
                 self.loc(fr, f["id"]).set_input_files(path, timeout=5000)
                 self.note(f, "filled", Path(path).name, "file")
+                self.resume_done |= is_resume
             except PWError as e:
                 self.note(f, "NEEDS YOU", "", f"upload failed: {str(e)[:60]}")
+
+    def check_resume(self):
+        if getattr(self, "resume_needed", False) and not self.resume_done:
+            self.report.append({"label": "Resume upload", "kind": "file", "required": True, "status": "NEEDS YOU",
+                                "value": "", "source": "resume was not attached"})
 
     def fill_all(self, dump_only: bool = False):
         fields = self.collect()
@@ -437,7 +455,7 @@ class Filler:
         if f.get("filled") and kind not in ("checkbox",):
             # keep what the site or resume parser put there, unless our profile says otherwise
             val, src = self.brain.answer_for(f)
-            if not val or src not in ("profile", "answers"):
+            if not val or src not in ("profile", "answers") or kind in ("combobox", "select", "radio", "buttons"):
                 self.note(f, "already set")
                 return
         if kind == "checkbox":
@@ -559,8 +577,11 @@ def application_url(url: str) -> str:
     return url
 
 
-def open_form(page: Page, url: str):
-    page.goto(application_url(url), wait_until="domcontentloaded", timeout=45000)
+def open_form(page: Page, url: str, prefetched: bool = False):
+    if prefetched:
+        page.wait_for_load_state("domcontentloaded", timeout=45000)
+    else:
+        page.goto(application_url(url), wait_until="domcontentloaded", timeout=45000)
     try:
         page.wait_for_load_state("networkidle", timeout=8000)
     except PWError:
@@ -583,7 +604,10 @@ def submit(page: Page) -> bool:
         b = fr.get_by_role("button", name=re.compile(r"submit( application| my application)?|send application|apply", re.I))
         b = b.filter(has_not_text=re.compile(r"linkedin|indeed|resume|autofill", re.I))
         if b.count():
-            b.last.click()
+            try:
+                b.last.click(timeout=8000)
+            except PWError:
+                return False
             for _ in range(20):
                 time.sleep(0.75)
                 body = " ".join(f.locator("body").inner_text()[:4000] for f in page.frames if not f.url.startswith("about:"))
@@ -631,6 +655,51 @@ def slugify(s: str) -> str:
 
 
 # ----------------------------------------------------------------------------
+def run_job(page: Page, job: dict, r: str, filler_args) -> tuple[str, str]:
+    brain, args = filler_args
+    company, role = job_meta(page)
+    slug = slugify(f"{company}-{role}")
+    filler = Filler(page, brain)
+
+    caps = filler.captcha()
+    if not args.dump:
+        filler.attach_files()
+        filler.check_resume()
+        time.sleep(2.5)  # let resume parsers finish before we overwrite
+        filler.fill_all()
+        filler.mark()
+    else:
+        filler.fill_all(dump_only=True)
+    caps += filler.captcha()
+
+    needs = [x for x in filler.report if x["status"] == "NEEDS YOU"]
+    filled = [x for x in filler.report if x["status"] == "filled"]
+    status = "dumped" if args.dump else "filled - review"
+    notes = ""
+    if caps:
+        notes = "CAPTCHA/bot check on page: left for you"
+    if args.submit and not args.dump:
+        if caps or needs:
+            notes = notes or f"not submitted: {len(needs)} field(s) need you"
+        else:
+            ok = submit(page)
+            status = "submitted" if ok else "submit clicked - check page"
+            caps2 = filler.captcha()
+            if caps2:
+                status, notes = "blocked by CAPTCHA", "solve it in the tab, then submit"
+    rep = write_report(slug, page.url, filler, f"Status: {status}. {notes}")
+    print(f"   {company} | {role}")
+    print(f"   filled {len(filled)}, needs you {len(needs)}  -> {status} {notes}")
+    for x in needs:
+        print(f"     - {x['label'][:90]}  ({x['source']})")
+    print(f"   report: {rep}")
+    if not args.dump:
+        log_row({"date": dt.date.today().isoformat(), "company": company, "role": role, "url": page.url,
+                 "resume": r, "status": status, "needs_you": len(needs), "notes": notes})
+    return (f"{company} | {role}", status)
+
+
+
 def load_jobs(arg: str, answers: str | None, resume: str) -> list[dict]:
     if arg.lower().endswith(".csv") and Path(arg).exists():
         with open(arg, newline="", encoding="utf-8-sig") as fh:
@@ -647,6 +716,7 @@ def main():
     ap.add_argument("--resume", default="mle", help="mle or swe, or a path to a PDF (default mle)")
     ap.add_argument("--submit", action="store_true", default=None, help="click Submit when the page is clean (no CAPTCHA, nothing left for you)")
     ap.add_argument("--no-submit", dest="submit", action="store_false", help="fill only, even if profile.json has auto_submit on")
+    ap.add_argument("--parallel", type=int, default=4, help="how many upcoming jobs to load in other tabs at once (default 4)")
     ap.add_argument("--dump", action="store_true", help="only list the form's questions into runs/, fill nothing")
     ap.add_argument("--profile", default=str(HERE / "profile.json"))
     ap.add_argument("--browser-profile", default=str(DEFAULT_PROFILE_DIR), help="Edge profile folder this tool uses (sign-ins are kept)")
@@ -679,7 +749,22 @@ def main():
             ctx = pw.chromium.launch_persistent_context(args.browser_profile, **kw)
 
         summary = []
-        for job in jobs:
+        pages: dict[int, Page] = {}
+
+        def prefetch(k: int):
+            # start loading upcoming jobs in their own tabs while we fill the current one
+            if k < len(jobs) and k not in pages:
+                pg = ctx.new_page()
+                pg.set_default_timeout(6000)
+                try:
+                    pg.goto(application_url(jobs[k]["url"]), wait_until="commit", timeout=20000)
+                except PWError:
+                    pass
+                pages[k] = pg
+
+        for idx, job in enumerate(jobs):
+            for k in range(idx, idx + max(1, args.parallel)):
+                prefetch(k)
             r = job["resume"]
             resume = profile["resumes"].get(r, r)
             answers_path = Path(job["answers"]) if job["answers"] else None
@@ -690,53 +775,21 @@ def main():
                 answers_path = None
             brain = Brain(profile, parse_answers(answers_path), resume)
 
-            page = ctx.new_page()
+            page = pages[idx]
             print(f"\n=== {job['url']}")
             try:
-                open_form(page, job["url"])
+                open_form(page, job["url"], prefetched=page.url not in ("about:blank", ""))
             except PWError as e:
                 print(f"   could not open: {e}")
                 summary.append((job["url"], "open failed"))
                 continue
-            company, role = job_meta(page)
-            slug = slugify(f"{company}-{role}")
-            filler = Filler(page, brain)
-
-            caps = filler.captcha()
-            if not args.dump:
-                filler.attach_files()
-                time.sleep(2.5)  # let resume parsers finish before we overwrite
-                filler.fill_all()
-                filler.mark()
-            else:
-                filler.fill_all(dump_only=True)
-            caps += filler.captcha()
-
-            needs = [x for x in filler.report if x["status"] == "NEEDS YOU"]
-            filled = [x for x in filler.report if x["status"] == "filled"]
-            status = "dumped" if args.dump else "filled - review"
-            notes = ""
-            if caps:
-                notes = "CAPTCHA/bot check on page: left for you"
-            if args.submit and not args.dump:
-                if caps or needs:
-                    notes = notes or f"not submitted: {len(needs)} field(s) need you"
-                else:
-                    ok = submit(page)
-                    status = "submitted" if ok else "submit clicked - check page"
-                    caps2 = filler.captcha()
-                    if caps2:
-                        status, notes = "blocked by CAPTCHA", "solve it in the tab, then submit"
-            rep = write_report(slug, page.url, filler, f"Status: {status}. {notes}")
-            print(f"   {company} | {role}")
-            print(f"   filled {len(filled)}, needs you {len(needs)}  -> {status} {notes}")
-            for x in needs:
-                print(f"     - {x['label'][:90]}  ({x['source']})")
-            print(f"   report: {rep}")
-            if not args.dump:
-                log_row({"date": dt.date.today().isoformat(), "company": company, "role": role, "url": page.url,
-                         "resume": r, "status": status, "needs_you": len(needs), "notes": notes})
-            summary.append((f"{company} | {role}", status))
+            try:
+                summary.append(run_job(page, job, r, filler_args=(brain, args)))
+            except Exception as e:  # one bad page must not stop the batch
+                print(f"   error on this job, left the tab open: {str(e).splitlines()[0][:120]}")
+                summary.append((job["url"], "error - check tab"))
+                log_row({"date": dt.date.today().isoformat(), "company": "", "role": "", "url": job["url"],
+                         "resume": r, "status": "error - check tab", "needs_you": "", "notes": str(e).splitlines()[0][:100]})
 
         print("\nDone:")
         for s in summary:
